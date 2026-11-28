@@ -226,6 +226,32 @@ export function render(s, ctx) {
     drawCastPose(ctx, s, s.time);
   } else {
     const fx = TURKEY.x - s.farmer.gap;
+    // motion that photographs: dust kicked up behind running feet and
+    // speed streaks trailing the farmer — both pure functions of the run
+    // phases and the clock, so a frozen frame still shows the chase moving
+    const dust = (cx, phase) => {
+      for (let i = 0; i < 3; i++) {
+        const c = (phase * 0.55 + i / 3) % 1;
+        ctx.fillStyle = '#e8c890';
+        ctx.globalAlpha = 0.26 * (1 - c);
+        ctx.beginPath();
+        ctx.ellipse(cx - 14 - c * 52, GROUND_Y - 3 - c * 13, 5 + c * 11, 3.4 + c * 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    if (s.farmer.mode === 'chase' || s.farmer.mode === 'lunge') {
+      ctx.strokeStyle = 'rgba(255,243,214,0.45)';
+      ctx.lineWidth = 3; ctx.lineCap = 'round';
+      const n = s.farmer.mode === 'lunge' ? 4 : 3;
+      for (let i = 0; i < n; i++) {
+        const y = GROUND_Y - 118 + i * 26 + Math.sin(s.time * 9 + i * 2.1) * 3;
+        const len = (s.farmer.mode === 'lunge' ? 76 : 52) - i * 9;
+        ctx.beginPath(); ctx.moveTo(fx - 24, y); ctx.lineTo(fx - 24 - len, y); ctx.stroke();
+      }
+    }
+    if (s.farmer.mode !== 'search') dust(fx + 4, s.farmer.runPhase);
+    if (!s.turkey.hidden && s.turkey.height <= 0) dust(TURKEY.x - 16, s.turkey.runPhase);
     drawFarmer(ctx, fx, GROUND_Y, { runPhase: s.farmer.runPhase, mode: s.farmer.mode, t: s.time });
     const blink = s.turkey.invincibleT > 0 && Math.floor(s.time * 14) % 2 === 0;
     drawTurkey(ctx, TURKEY.x, GROUND_Y - s.turkey.height, {

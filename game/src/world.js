@@ -123,6 +123,33 @@ export function drawScenery(ctx, stage, scroll, t) {
       ctx.fillStyle = i % 2 ? '#6b7280' : '#8a4b2a';
       ctx.beginPath(); ctx.arc(hx, 146, 17, 0, Math.PI * 2); ctx.fill();
     }
+    // hanging utensils and herb bundles between the pans
+    for (let i = 0; i < 4; i++) {
+      const ux = ((i * 415 + 190 - scroll * 0.3) % 1560 + 1560) % 1560 - 130;
+      ctx.strokeStyle = '#171126'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ux, 92); ctx.lineTo(ux, 118); ctx.stroke();
+      if (i % 2 === 0) {
+        ctx.fillStyle = '#9aa2ab';
+        ctx.beginPath(); ctx.ellipse(ux, 138, 6.5, 13, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(ux - 7, 116, 14, 5);
+      } else {
+        ctx.fillStyle = '#55703a';
+        for (const [dx, dy, r] of [[-6, 128, 7], [6, 130, 6], [0, 140, 7.5]]) {
+          ctx.beginPath(); ctx.ellipse(ux + dx, dy, r * 0.62, r, 0, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    // a high plate rail: white plates in a row, catching the lamplight
+    for (let i = 0; i < 3; i++) {
+      const px = ((i * 520 + 300 - scroll * 0.3) % 1560 + 1560) % 1560 - 140;
+      ctx.fillStyle = '#5f3c20'; ctx.fillRect(px, 218, 190, 7);
+      for (let j = 0; j < 4; j++) {
+        ctx.fillStyle = '#e8e2d2';
+        ctx.beginPath(); ctx.arc(px + 28 + j * 46, 203, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(90,60,30,0.35)';
+        ctx.beginPath(); ctx.arc(px + 28 + j * 46, 203, 8.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
     // a shelf of jars and a wall clock, so the room reads as a kitchen
     for (let i = 0; i < 4; i++) {
       const sx = ((i * 390 - scroll * 0.3) % 1560 + 1560) % 1560 - 140;
@@ -143,6 +170,12 @@ export function drawScenery(ctx, stage, scroll, t) {
     ctx.fillStyle = '#5d4028'; ctx.fillRect(0, GROUND_Y - 130, W, 8);
     ctx.strokeStyle = 'rgba(0,0,0,0.25)';
     for (let x = -(scroll % 92); x < W; x += 92) { ctx.beginPath(); ctx.moveTo(x, GROUND_Y - 122); ctx.lineTo(x - 26, H); ctx.stroke(); }
+    // a worn rug the chase keeps crossing, and lamplight pooling on it
+    const rugX = ((640 - scroll * 0.92) % 1500 + 1500) % 1500 - 110;
+    ctx.fillStyle = 'rgba(122,31,49,0.55)';
+    ctx.beginPath(); ctx.ellipse(rugX, GROUND_Y + 44, 210, 21, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(242,177,52,0.20)';
+    ctx.beginPath(); ctx.ellipse(rugX, GROUND_Y + 44, 150, 13, 0, 0, Math.PI * 2); ctx.fill();
     return;
   }
   // countryside: sky gradient from the stage's pair of colours
@@ -156,14 +189,26 @@ export function drawScenery(ctx, stage, scroll, t) {
   ctx.beginPath(); ctx.arc(1085, stage === 0 ? 118 : 150, 44, 0, Math.PI * 2); ctx.fill();
   // soft clouds drifting slower than the hills
   ctx.fillStyle = stage === 0 ? 'rgba(255,246,220,0.75)' : 'rgba(247,217,227,0.5)';
-  for (let i = 0; i < 4; i++) {
-    const cx = ((i * 430 - scroll * 0.08) % 1560 + 1560) % 1560 - 140;
-    const cy = 74 + (i % 3) * 52;
+  for (let i = 0; i < 5; i++) {
+    const cx = ((i * 350 - scroll * 0.08) % 1560 + 1560) % 1560 - 140;
+    const cy = 64 + (i % 3) * 52;
     ctx.beginPath();
     ctx.ellipse(cx, cy, 58, 17, 0, 0, Math.PI * 2);
     ctx.ellipse(cx + 34, cy + 5, 40, 13, 0, 0, Math.PI * 2);
     ctx.ellipse(cx - 38, cy + 6, 36, 12, 0, 0, Math.PI * 2);
     ctx.fill();
+  }
+  // birds crossing the sky, wings beating with the clock
+  ctx.strokeStyle = stage === 0 ? 'rgba(90,50,20,0.55)' : 'rgba(40,20,60,0.6)';
+  ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+  for (let i = 0; i < 3; i++) {
+    const bx2 = ((i * 470 + 200 - scroll * 0.05 - t * 9) % 1500 + 1500) % 1500 - 110;
+    const by2 = 96 + (i % 2) * 64 + Math.sin(t * 1.4 + i * 2) * 5;
+    const flap = Math.sin(t * 7 + i * 1.7) * 5;
+    ctx.beginPath();
+    ctx.moveTo(bx2 - 11, by2 + flap); ctx.quadraticCurveTo(bx2 - 4, by2 - 4, bx2, by2);
+    ctx.quadraticCurveTo(bx2 + 4, by2 - 4, bx2 + 11, by2 + flap);
+    ctx.stroke();
   }
   // far hills and a barn silhouette, slow parallax
   ctx.fillStyle = stage === 0 ? 'rgba(125,155,87,0.55)' : 'rgba(70,50,110,0.55)';
@@ -175,6 +220,18 @@ export function drawScenery(ctx, stage, scroll, t) {
   ctx.fillRect(bx, GROUND_Y - 196, 128, 92);
   ctx.beginPath(); ctx.moveTo(bx - 10, GROUND_Y - 196); ctx.lineTo(bx + 64, GROUND_Y - 240); ctx.lineTo(bx + 138, GROUND_Y - 196); ctx.fill();
   ctx.fillStyle = 'rgba(255,230,160,0.9)'; ctx.fillRect(bx + 48, GROUND_Y - 168, 30, 40);
+  // a lone orchard tree on the same slow parallax, opposite the barn
+  const tx = 1240 - (scroll * 0.3 % 1700);
+  ctx.fillStyle = stage === 0 ? 'rgba(90,55,25,0.85)' : 'rgba(35,22,55,0.9)';
+  ctx.fillRect(tx - 7, GROUND_Y - 128, 14, 62);
+  ctx.fillStyle = stage === 0 ? 'rgba(110,140,70,0.8)' : 'rgba(50,35,90,0.85)';
+  for (const [dx, dy, r] of [[0, -168, 52], [-40, -140, 36], [40, -142, 38]]) {
+    ctx.beginPath(); ctx.arc(tx + dx, GROUND_Y + dy, r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = stage === 0 ? 'rgba(224,90,40,0.9)' : 'rgba(120,80,160,0.7)';
+  for (const [dx, dy] of [[-24, -176], [16, -190], [34, -152], [-38, -148], [4, -160]]) {
+    ctx.beginPath(); ctx.arc(tx + dx, GROUND_Y + dy, 4.6, 0, Math.PI * 2); ctx.fill();
+  }
   // pumpkin patch dots and grass tufts, near parallax
   for (let i = 0; i < 14; i++) {
     const gx = ((i * 173 - scroll * 0.65) % 1420 + 1420) % 1420 - 70;
@@ -188,4 +245,21 @@ export function drawScenery(ctx, stage, scroll, t) {
   ctx.fillRect(0, GROUND_Y, W, 10);
   ctx.fillStyle = 'rgba(0,0,0,0.18)';
   for (let x = -(scroll % 64); x < W; x += 64) ctx.fillRect(x, GROUND_Y + 34 + (x * 7 % 40), 26, 5);
+  // a fence line running with the course and grass tufts on the verge:
+  // near-ground detail so the bottom of the frame is never bare dirt
+  ctx.strokeStyle = stage === 0 ? 'rgba(95,60,32,0.85)' : 'rgba(50,32,60,0.85)';
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(0, GROUND_Y - 26); ctx.lineTo(W, GROUND_Y - 26); ctx.stroke();
+  ctx.fillStyle = stage === 0 ? '#5f3c20' : '#3a2450';
+  for (let x = -(scroll % 118); x < W; x += 118) ctx.fillRect(x, GROUND_Y - 40, 7, 42);
+  ctx.strokeStyle = stage === 0 ? 'rgba(125,155,87,0.9)' : 'rgba(90,110,70,0.8)';
+  ctx.lineWidth = 2.2;
+  for (let i = 0; i < 16; i++) {
+    const gx2 = ((i * 149 - scroll) % 1400 + 1400) % 1400 - 60;
+    const sway = Math.sin(t * 2 + i * 1.3) * 1.6;
+    ctx.beginPath();
+    ctx.moveTo(gx2, GROUND_Y + 2); ctx.lineTo(gx2 - 4 + sway, GROUND_Y - 11);
+    ctx.moveTo(gx2 + 4, GROUND_Y + 2); ctx.lineTo(gx2 + 6 + sway, GROUND_Y - 13);
+    ctx.stroke();
+  }
 }

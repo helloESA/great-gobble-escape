@@ -30,15 +30,17 @@ export function setupShot(s, name) {
     s.distanceM = 120;
     s.score = 1450;
     s.stats.corn = 6;
-    s.farmer.gap = 208;
+    s.farmer.gap = 150;
+    s.farmer.runPhase = 4.4;
     s.turkey.runPhase = 2.2;
+    s.turkey.height = 64;
     s.alert = { text: 'SPOTTED!', bad: true, t: 5 };
     place(s, [
-      ['hay', 96],
-      ['corn', 560], ['corn', 606, { lift: 42 }], ['corn', 652, { lift: 74 }], ['corn', 698, { lift: 42 }],
-      ['fence', 800],
-      ['pitchfork', 1035],
-      ['mud', 1150, { kitchen: false }],
+      ['hay', 70],
+      ['corn', 520], ['corn', 566, { lift: 56 }], ['corn', 612, { lift: 88 }], ['corn', 658, { lift: 56 }],
+      ['fence', 790],
+      ['pitchfork', 1015],
+      ['mud', 1130, { kitchen: false }],
     ]);
   }
 
@@ -52,14 +54,19 @@ export function setupShot(s, name) {
     s.stats.corn = 14;
     s.turkey.lives = 2;
     s.turkey.ducking = true;
-    s.farmer.gap = 305;
+    s.turkey.runPhase = 1.1;
+    s.farmer.gap = 235;
+    s.farmer.runPhase = 5.2;
     s.farmer.mode = 'lunge';
-    s.knives = [{ x: 585, y: 372, vx: 330, vy: 40, angle: 0.42 }];
+    s.knives = [
+      { x: 282, y: 498, vx: 330, vy: 190, angle: 0.85 },
+      { x: 905, y: 590, vx: 0, vy: 0, angle: 2.35 },
+    ];
     place(s, [
-      ['oven', 742],
-      ['corn', 770, { lift: 122 }],
-      ['curtain', 1085],
-      ['mud', 205, { kitchen: true }],
+      ['oven', 700],
+      ['corn', 728, { lift: 122 }],
+      ['curtain', 1065],
+      ['mud', 190, { kitchen: true }],
     ]);
   }
 
