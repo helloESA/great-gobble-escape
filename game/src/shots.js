@@ -32,6 +32,7 @@ export function setupShot(s, name) {
     s.stats.corn = 6;
     s.farmer.gap = 208;
     s.turkey.runPhase = 2.2;
+    s.alert = { text: 'SPOTTED!', bad: true, t: 5 };
     place(s, [
       ['hay', 96],
       ['corn', 560], ['corn', 606, { lift: 42 }], ['corn', 652, { lift: 74 }], ['corn', 698, { lift: 42 }],
