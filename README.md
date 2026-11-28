@@ -1,7 +1,12 @@
 # The Great Gobble Escape
 
+[![make.fun — Make the best turkey escape game](https://make.fun/badge/turkey-run-game-01.svg)](https://make.fun/bounty/turkey-run-game-01)
+![Live rank](https://make.fun/badge/turkey-run-game-01/helloESA/great-gobble-escape/rank.svg)
+![Live reward](https://make.fun/badge/turkey-run-game-01/helloESA/great-gobble-escape/reward.svg)
+
 An original turkey escape game for make.fun's **Make the best turkey escape game**
-bounty (turkey-run-game-01). Wattle the turkey bolts from the farmhouse on
+bounty — [the bounty page](https://make.fun/bounty/turkey-run-game-01)
+(turkey-run-game-01). Wattle the turkey bolts from the farmhouse on
 Thanksgiving morning. Farmer Silas wants his dinner back.
 
 Run from the farmyard, through the barnyard, into the kitchen itself — jump the
